@@ -1,6 +1,12 @@
 # VaultCopyGuard（目录防批量复制守护）
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+
 一个轻量的 Windows 本地工具：监测受保护目录的**批量复制/批量读取/跨盘复制/打包压缩**，命中后可按配置**终止进程、锁屏、清理泄露副本、发送通知**，同时尽量不影响日常使用（Obsidian、Office、已授权智能体等）。
+
+**搜索关键词**：目录防拷贝、文件夹防复制、Windows 防泄密工具、ETW 文件读取监测、DLP、批量复制拦截、U 盘拷贝拦截、知识库保护、Obsidian 防拷贝、剪贴板监听、跨盘复制检测、压缩包检测、GPLv3 开源安全工具。
 
 > 保护对象不是只有 Obsidian：任何文件夹（知识库、项目资料、资料盘）都可以配置进 `protected_roots`。
 
