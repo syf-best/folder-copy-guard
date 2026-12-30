@@ -1,0 +1,20 @@
+# local configs and runtime data (DO NOT COMMIT)
+config.json
+notify.json
+guard.log
+log_check.log
+log_check_state.json
+guard.pid
+status.txt
+paused.flag
+.probe_handle.tmp
+
+# builds / binaries
+build/
+dist/
+*.spec
+*.exe
+__pycache__/
+*.pyc
+.venv/
+venv/

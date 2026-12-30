@@ -1,0 +1,5 @@
+pyetwkit>=0.1
+psutil>=5.9
+py7zr>=0.20
+# 仅构建单文件 exe 时需要：
+pyinstaller>=6.0

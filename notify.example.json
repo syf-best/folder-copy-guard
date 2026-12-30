@@ -1,0 +1,35 @@
+{
+  "enabled": true,
+  "channels": {
+    "smtp": {
+      "enabled": false,
+      "host": "smtp.qq.com",
+      "port": 465,
+      "ssl": true,
+      "user": "your-account@qq.com",
+      "password": "your-smtp-authorization-code",
+      "to": [
+        "your-phone-mail@qq.com"
+      ]
+    },
+    "serverchan": {
+      "enabled": false,
+      "sendkey": "SCTxxxxxxxxxxxxxxxx"
+    },
+    "pushplus": {
+      "enabled": false,
+      "token": "your-pushplus-token"
+    },
+    "wxpusher": {
+      "enabled": false,
+      "appToken": "AT_xxxxxxxx",
+      "uids": [
+        "UID_xxxxxxxx"
+      ]
+    },
+    "wecom": {
+      "enabled": false,
+      "webhook": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxxxxxx"
+    }
+  }
+}
