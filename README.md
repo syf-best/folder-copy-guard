@@ -6,9 +6,13 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
+![VaultCopyGuard banner](docs/social-preview.jpg)
+
 一个轻量的 Windows 本地工具：监测受保护目录的**批量复制/批量读取/跨盘复制/打包压缩**，命中后可按配置**终止进程、锁屏、清理泄露副本、发送通知**，同时尽量不影响日常使用（Obsidian、Office、已授权智能体等）。
 
-**搜索关键词**：目录防拷贝、文件夹防复制、防小人拷贝、防顺手复制、防同事拷走资料、防 U 盘拷走、Windows 防泄密工具、ETW 文件读取监测、DLP、批量复制拦截、知识库保护、Obsidian 防拷贝、剪贴板监听、跨盘复制检测、压缩包检测、GPLv3 开源安全工具。
+> 想找 **防止别人复制电脑文件/文件夹、防 U 盘拷贝、防小人顺手拷走资料** 的 Windows 工具？VaultCopyGuard 通过 ETW 实时监测非白名单进程批量读取受保护目录，命中即杀进程 / 锁屏 / 清理副本 / 通知，纯用户态、源码可读、GPLv3 开源。
+
+**搜索关键词**：防止复制电脑文件、防止别人复制文件夹、防拷贝软件、目录防拷贝、文件夹防复制、防小人拷贝、防顺手复制、防同事拷走资料、防 U 盘拷走、Windows 防泄密工具、ETW 文件读取监测、DLP、批量复制拦截、知识库保护、Obsidian 防拷贝、剪贴板监听、跨盘复制检测、压缩包检测、GPLv3 开源安全工具。
 
 > 保护对象不是只有 Obsidian：任何文件夹（知识库、项目资料、资料盘）都可以配置进 `protected_roots`。
 
@@ -27,11 +31,17 @@
 | 白名单/账号绑定 |  `read_whitelist` 放行系统/自己；`trusted_apps` 可按账号探测（夸克 ucid、WorkBuddy 用户目录、Kimi JWT、Qwen 状态文件）把常用账号应用加入白名单，非常用账号登录触碰目录则撤销白名单并按未授权处理 |
 | 看门狗 | 计划任务每分钟检查守护进程，不在则拉起 |
 
-## 与类似项目
+## 与类似项目 / 方案区别
 
-- [BlockGuard](https://github.com/m2l33k/blockguard)：Windows 进程级文件访问 DLP（按 exe 路径/哈希/Authenticode/完整性白名单 + NTFS ACL），静态拦截更强；本项目是纯用户态、基于 ETW 实时事件 + 锁屏/通知/诱饵/清理的轻量方案。
-- [CopySec](https://pypi.org/project/copysec/)：只保护剪贴板读取，本项目包含剪贴板监听作为其中一层。
+- [dlprevent-dev/dlprevent](https://github.com/dlprevent-dev/dlprevent)：偏“文件外发监控”（拷到 U 盘、浏览器上传、粘贴到 AI 等），带服务端面板，部分能力属企业版；本项目专注**本地受保护目录批量读取/复制**，命中后立即杀进程 + 锁屏 + 可选清理 + 推送，零面板、轻量直接。
+- [sarthakdeore265/PlugWarden](https://github.com/sarthakdeore265/PlugWarden)：U 盘白名单/审计/默认拒绝陌生存储设备；本项目不替代 U 盘管控，而是监控“谁在批量读取/复制受保护目录”，两者定位互补。
+- [USBGuard/usbguard](https://github.com/USBGuard/usbguard)：Linux 下的 USB 设备管控守护进程，Windows 不适用。
+- [BlockGuard](https://github.com/m2l33k/blockguard)：Windows 进程级文件访问 DLP（exe 路径/哈希/Authenticode/完整性白名单 + NTFS ACL），静态拦截更强；本项目是纯用户态 ETW 实时事件 + 锁屏/通知/诱饵/清理的轻量方案。
+- [CopySec](https://pypi.org/project/copysec/)：只保护剪贴板读取，本项目把剪贴板监听作为其中一层。
 - EaseFilter / 商用 DLP（Ping32、IP-guard 等）：内核 minifilter/SDK 或企业级方案，能力和成本都更高；本项目零驱动、源码可读、适合个人/小团队防顺手拷贝。
+- **Windows 原生补充**：可移动磁盘“拒绝写入权限”策略、BitLocker/VeraCrypt 加密盘可与本项目叠加使用；本项目负责“碰受保护目录就拦截”，加密负责“文件被带走也打不开”。
+
+**适合谁**：个人电脑/小团队里存放重要资料（知识库、标书、图纸、客户文件）的目录，想低成本防止同事/外人顺手拖走或批量拷走，又不想装驱动/企业 DLP 的场景。
 
 ## 安装与运行（Windows 10/11，需要管理员权限）
 
@@ -120,4 +130,4 @@ GNU General Public License v3.0 or later（GPL-3.0-or-later），见 [LICENSE](L
 
 Copyright (C) 2026 syf-best
 
-衍生作品必须保留原作者版权声明、许可证文本及本项目仓库链接：`https://github.com/syf-best/vault-copy-guard`；如修改后分发，请同时注明修改内容与日期。
+衍生作品必须保留原作者版权声明、许可证文本及本项目仓库链接：`https://github.com/syf-best/folder-copy-guard`；如修改后分发，请同时注明修改内容与日期。

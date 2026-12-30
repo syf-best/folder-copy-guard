@@ -4,7 +4,11 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
+![VaultCopyGuard banner](docs/social-preview.jpg)
+
 A lightweight local Windows tool that monitors a protected folder (or multiple folders) for **bulk copying / bulk file reading / cross-drive copying / archive packing**, and on detection can **terminate the process, lock the screen, clean up leaked copies and send notifications** according to configuration — while trying not to affect normal use (Obsidian, Office, authorized AI agents, etc.).
+
+> Looking for a **Windows tool to prevent copying files/folders, prevent USB copy-out, or stop someone from dragging your knowledge base away**? VaultCopyGuard uses ETW to monitor non-whitelisted processes reading protected folders in bulk, then kills the process / locks the screen / cleans leaked copies / sends alerts — user-mode only, readable source, GPLv3.
 
 > This is a local anti-copy / DLP-style helper, not encryption and not an enterprise DLP replacement. See [SECURITY.md](SECURITY.md) for limitations.
 
@@ -49,14 +53,20 @@ Control: `vault_copy_guard.exe pause | resume | status | stop`.
 
 See `config.example.json` and comments in `README.md` (Chinese). Key fields: `protected_roots`, `md_threshold`, `delete`, `lock`, `dry_run_lock`, `fs_guard`, `cross_guard`, `etw_guard`, `etw_threshold`, `etw_window_sec`, `read_whitelist`, `trusted_apps`, `cleanup_after_trigger`, `cleanup_window_sec`, `cross_signal_names`, `archive_name_keywords`.
 
-## Similar projects
+## Similar projects / alternatives
 
-- [BlockGuard](https://github.com/m2l33k/blockguard): Windows process-level file-access DLP (path/hash/Authenticode/integrity allowlist + NTFS ACL); VaultCopyGuard is pure user-mode ETW-based monitoring with lock-screen/notifications/decoy/cleanup.
+- [dlprevent-dev/dlprevent](https://github.com/dlprevent-dev/dlprevent): focuses on outbound file activity (copy to USB, browser upload, paste to AI) with a server panel and some enterprise-only features; VaultCopyGuard focuses on **local protected-folder bulk read/copy** with immediate kill + lock screen + optional cleanup + notifications, lightweight and panel-free.
+- [sarthakdeore265/PlugWarden](https://github.com/sarthakdeore265/PlugWarden): USB whitelist/audit/default-deny for unknown storage devices; complementary to VaultCopyGuard, which watches who reads/copies protected folders.
+- [USBGuard/usbguard](https://github.com/USBGuard/usbguard): USB device control daemon for Linux; not applicable to Windows.
+- [BlockGuard](https://github.com/m2l33k/blockguard): Windows process-level file-access DLP (path/hash/Authenticode/integrity allowlist + NTFS ACL); stronger static blocking. VaultCopyGuard is pure user-mode ETW monitoring with lock-screen/notifications/decoy/cleanup.
 - [CopySec](https://pypi.org/project/copysec/): clipboard protection only.
 - EaseFilter / commercial DLP (Ping32, IP-guard, etc.): kernel minifilter / enterprise suites; VaultCopyGuard is driver-free, readable and lightweight for personal/small-team use.
+- **Native Windows complements**: removable-storage Deny Write policy, BitLocker/VeraCrypt encrypted volumes. VaultCopyGuard blocks access to protected folders; encryption keeps a stolen copy unreadable.
+
+**Who it is for**: individuals or small teams storing important documents (knowledge bases, proposals, drawings, client files) who want low-cost protection against casual drag-and-copy or bulk copying without installing kernel drivers or enterprise DLP.
 
 ## License
 
 GNU General Public License v3.0 or later (GPL-3.0-or-later), see [LICENSE](LICENSE).
 
-Copyright (C) 2026 syf-best. Derivative works must retain the original copyright notice, license text and repository link: `https://github.com/syf-best/vault-copy-guard`. If you distribute modifications, mark changes and dates.
+Copyright (C) 2026 syf-best. Derivative works must retain the original copyright notice, license text and repository link: `https://github.com/syf-best/folder-copy-guard`. If you distribute modifications, mark changes and dates.
