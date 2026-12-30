@@ -1,0 +1,47 @@
+name: build-windows
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build single-file exe
+        run: |
+          python -m PyInstaller --onefile --noconsole --clean --name vault_copy_guard --distpath dist --workpath build --specpath build src/vault_copy_guard.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vault_copy_guard-windows-x64
+          path: dist/vault_copy_guard.exe
+          if-no-files-found: error
+
+      - name: Attach exe to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "VaultCopyGuard $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/vault_copy_guard.exe --clobber

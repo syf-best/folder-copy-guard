@@ -2,6 +2,12 @@
 
 [English](README.en.md) | 简体中文 ｜ **国内镜像（Gitee）**：https://gitee.com/syf-best/folder-copy-guard ｜ **中文使用教程**：[docs/guide-zh.md](docs/guide-zh.md)
 
+## 使用方案（先选一种）
+
+- **普通用户（推荐）**：下载 Release 里的 `vault_copy_guard.exe`（GitHub Actions 自动构建）→ 复制 `config.example.json` 为 `config.json` → 管理员运行 `scripts\install.ps1`。详见 [docs/deployment.md 方案 A](docs/deployment.md)。
+- **智能体辅助**：把仓库交给 Kimi Code / WorkBuddy / Codex 等，让它读 [AGENTS.md](AGENTS.md) 帮你生成配置、演练、看日志、调白名单；实时防护仍由独立常驻守护进程完成，不依赖智能体在线。
+- **开发者 / 想审计源码**：`pip install -r requirements.txt` → `python src\vault_copy_guard.py --config config.json`，详见 [docs/deployment.md 方案 B](docs/deployment.md)。
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)

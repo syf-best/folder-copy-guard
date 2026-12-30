@@ -4,6 +4,11 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
+**Deployment options** (see [docs/deployment.md](docs/deployment.md) and [AGENTS.md](AGENTS.md)):
+- **End users (recommended)**: download `vault_copy_guard.exe` from Releases (built by GitHub Actions), configure `config.json`, run `scripts\install.ps1` as administrator.
+- **AI agents**: let Kimi Code / WorkBuddy / Codex / etc. read [AGENTS.md](AGENTS.md) to generate config, test in dry-run mode, inspect logs and tune whitelists; the guard itself must stay resident independently of the agent.
+- **Developers**: `pip install -r requirements.txt` and run `python src\vault_copy_guard.py --config config.json`.
+
 ![VaultCopyGuard banner](docs/social-preview.jpg)
 
 A lightweight local Windows tool that monitors a protected folder (or multiple folders) for **bulk copying / bulk file reading / cross-drive copying / archive packing**, and on detection can **terminate the process, lock the screen, clean up leaked copies and send notifications** according to configuration — while trying not to affect normal use (Obsidian, Office, authorized AI agents, etc.).
