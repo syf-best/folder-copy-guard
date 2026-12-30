@@ -1,6 +1,6 @@
 # VaultCopyGuard（目录防批量复制守护）
 
-[English](README.en.md) | 简体中文
+[English](README.en.md) | 简体中文 ｜ **国内镜像（Gitee）**：https://gitee.com/syf-best/folder-copy-guard ｜ **中文使用教程**：[docs/guide-zh.md](docs/guide-zh.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
