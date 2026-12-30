@@ -1,5 +1,7 @@
 # VaultCopyGuard（目录防批量复制守护）
 
+[English](README.en.md) | 简体中文
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
